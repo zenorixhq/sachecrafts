@@ -153,25 +153,30 @@ export default function HomePage() {
 
       {/* 3. Category Carousel — "Our Collection" */}
       <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-12 space-y-6">
-        <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-[#121212]">
+        <h2 className="font-heading text-2xl sm:text-3xl font-normal text-[#464242]">
           Our Collection
         </h2>
-        <div className="flex gap-5 overflow-x-auto no-scrollbar pb-2">
+        <div className="flex gap-5 overflow-x-auto no-scrollbar pb-2 pt-2">
           {OUR_COLLECTION.map((cat) => (
             <Link
               key={cat.title}
               href={cat.href}
               className="group shrink-0 w-44 sm:w-52 space-y-2.5"
             >
-              <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#fff1f7]">
-                <Image
-                  src={cat.image}
-                  alt={cat.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <span className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white border border-[#ee2761] text-[#ee2761] flex items-center justify-center shadow-sm">
-                  <ArrowUpRight className="w-4 h-4" />
+              <div className="relative aspect-square">
+                <div className="relative w-full h-full rounded-2xl overflow-hidden bg-[#fff1f7]">
+                  <Image
+                    src={cat.image}
+                    alt={cat.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                {/* White notched cutout + circular arrow with pink bottom-right arc */}
+                <span className="absolute -top-2 -right-2 w-12 h-12 rounded-full bg-white flex items-center justify-center">
+                  <span className="w-9 h-9 rounded-full bg-white border border-gray-200 shadow-[1.5px_2.5px_0_#ee2761] text-[#121212] flex items-center justify-center group-hover:bg-[#ee2761] group-hover:text-white transition-colors">
+                    <ArrowUpRight className="w-4 h-4" />
+                  </span>
                 </span>
               </div>
               <p className="font-heading text-sm font-medium text-[#ee2761] group-hover:underline">
