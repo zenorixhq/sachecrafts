@@ -6,42 +6,48 @@ export default function ProductCard({ product }: { product: Product }) {
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="group crafto-card overflow-hidden flex flex-col transition-transform hover:-translate-y-0.5"
+      className="group bg-white rounded-2xl border border-gray-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow"
     >
-      {/* 4:5 Portrait Media Area */}
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#faf9e1] border-b-2 border-[#3d081b]">
+      {/* 1:1 Square Rounded Thumbnail */}
+      <div className="relative aspect-square w-full overflow-hidden bg-[#fff1f7]">
         <Image
           src={product.image}
           alt={product.name}
           fill
           className="object-cover group-hover:scale-105 transition-transform duration-500"
         />
-        {/* Top-Right Status Badge */}
-        {product.originalPrice ? (
-          <span className="absolute top-2.5 right-2.5 px-3 py-0.5 rounded-full bg-[#910f3f] text-[#f2efdd] text-[11px] font-semibold">
-            Sale
-          </span>
-        ) : product.badge ? (
-          <span className="absolute top-2.5 right-2.5 px-3 py-0.5 rounded-full bg-[#f2efdd] text-[#3d081b] border border-[#3d081b] text-[11px] font-semibold">
-            {product.badge}
-          </span>
-        ) : null}
       </div>
 
-      {/* Left-Aligned Card Info */}
-      <div className="p-4 space-y-1.5">
-        <h3 className="font-heading text-sm sm:text-[15px] leading-snug text-[#3d081b] group-hover:underline underline-offset-2 line-clamp-2">
+      {/* Bottom Content */}
+      <div className="p-3.5 space-y-1.5">
+        <h3 className="font-heading text-sm sm:text-[15px] font-medium text-[#121212] line-clamp-2 leading-snug group-hover:text-[#ee2761] transition-colors">
           {product.name}
         </h3>
-        <div className="flex items-baseline gap-2 text-sm">
-          {product.originalPrice && (
-            <s className="text-xs text-[#3d081b]/60">
-              Rs. {product.originalPrice.toLocaleString("en-IN")}.00
-            </s>
+
+        {/* Price & Swatches Row */}
+        <div className="flex items-center justify-between gap-2 pt-0.5">
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-sm font-bold text-[#121212]">
+              Rs. {product.price.toLocaleString("en-IN")}.00
+            </span>
+            {product.originalPrice && (
+              <s className="text-xs text-gray-400">
+                Rs. {product.originalPrice.toLocaleString("en-IN")}.00
+              </s>
+            )}
+          </div>
+
+          {product.swatches && product.swatches.length > 0 && (
+            <div className="flex items-center gap-1 shrink-0">
+              {product.swatches.slice(0, 3).map((hex) => (
+                <span
+                  key={hex}
+                  className="w-3 h-3 rounded-full border border-gray-300"
+                  style={{ backgroundColor: hex }}
+                />
+              ))}
+            </div>
           )}
-          <span className="font-semibold text-[#3d081b]">
-            Rs. {product.price.toLocaleString("en-IN")}.00
-          </span>
         </div>
       </div>
     </Link>

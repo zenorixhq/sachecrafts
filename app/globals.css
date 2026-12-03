@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Archivo:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@800&family=Playfair+Display:wght@500;600;700&family=Proza+Libre:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -10,29 +10,29 @@
   }
 
   :root {
-    /* Sachecrafts Logo Color Palette: Dusty Mauve, Deep Rose Plum, Warm Cream & Sage */
-    --primary: 337 41% 30%;          /* #6d2e46 Deep Rose Plum */
-    --primary-hover: 337 45% 24%;
-    --primary-foreground: 32 52% 92%; /* #f5ebe0 Warm Cream */
+    /* DiecutsMart Exact Color Palette */
+    --primary: 342 85% 54%;          /* #ee2761 Vibrant Magenta-Pink */
+    --primary-hover: 342 85% 46%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 32 52% 95%;         /* #faf3e8 Soft Ivory */
-    --secondary-foreground: 339 46% 16%; /* #3b1623 Deep Espresso Plum */
+    --secondary: 335 100% 97%;       /* #fff1f7 Soft Blush Pink */
+    --secondary-foreground: 0 2% 27%; /* #464242 Warm Charcoal */
 
-    --accent: 132 16% 36%;           /* #4d6b53 Sage Leaf Green */
-    --accent-foreground: 32 52% 92%;
+    --accent: 342 85% 54%;           /* #ee2761 */
+    --accent-foreground: 0 0% 100%;
 
-    --background: 32 52% 92%;        /* #f5ebe0 Warm Cream */
-    --foreground: 339 46% 16%;       /* #3b1623 Deep Espresso Plum */
+    --background: 0 0% 100%;         /* #ffffff */
+    --foreground: 0 2% 27%;          /* #464242 */
 
-    --card: 32 52% 92%;
-    --card-foreground: 339 46% 16%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 2% 27%;
 
-    --muted: 330 20% 85%;
-    --muted-foreground: 339 25% 35%;
+    --muted: 228 45% 98%;            /* #f7f8fc */
+    --muted-foreground: 0 0% 45%;
 
-    --border: 339 46% 16%;           /* #3b1623 */
-    --input: 339 46% 16%;
-    --ring: 337 41% 30%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 342 85% 54%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
@@ -46,44 +46,16 @@
     @apply border-border;
   }
   body {
-    background-color: #f5ebe0;
-    color: #3b1623;
-    font-family: 'Archivo', system-ui, sans-serif;
+    background-color: #ffffff;
+    color: #464242;
+    font-family: 'Fredoka', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, h4, h5, h6, .font-heading {
-    font-family: 'Proza Libre', system-ui, sans-serif;
+    font-family: 'Fredoka', system-ui, sans-serif;
   }
 }
 
-.font-counter {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 800;
-}
-
-.font-script {
-  font-family: 'Alex Brush', cursive;
-}
-
-.font-serif-hero {
-  font-family: 'Playfair Display', Georgia, serif;
-}
-
-/* Neo-brutalist Sachecrafts card & banner shadows */
-.crafto-card {
-  background-color: #faf3e8;
-  border: 2px solid #3b1623;
-  border-radius: 12px;
-  box-shadow: 0 4px 0 #3b1623;
-}
-
-.crafto-banner {
-  border: 2px solid #3b1623;
-  border-radius: 12px;
-  box-shadow: 0 6px 0 #3b1623;
-}
-
-/* Announcement marquee animation */
 @keyframes marqueeScroll {
   0% {
     transform: translateX(0%);
@@ -96,9 +68,18 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 28s linear infinite;
+  animation: marqueeScroll 26s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+/* Hide scrollbars for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
