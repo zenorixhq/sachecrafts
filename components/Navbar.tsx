@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Search, User, Heart, ShoppingBag, Menu, X, ChevronDown } from "lucide-react";
+import { Heart, ShoppingBag, Menu, X, GraduationCap, Sparkles } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useSacheStore } from "@/store/useStore";
 
@@ -18,9 +18,20 @@ export default function Navbar() {
   const wishCount = mounted ? wishlist.length : 0;
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-[75px] flex items-center justify-between">
-        {/* Left: Brand Logo */}
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100">
+      {/* Subtle Blush Top Strip */}
+      <div className="bg-[#fff1f7] text-[#ee2761] text-[11px] font-medium py-1.5 px-4 text-center flex items-center justify-center gap-2">
+        <Sparkles className="w-3.5 h-3.5" />
+        <span>
+          Handmade Crochet &amp; Academy • 17th May 2026 Kottakkal Workshop —{" "}
+          <Link href="/lms#workshop" className="underline font-semibold">
+            Reserve Seat
+          </Link>
+        </span>
+      </div>
+
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-[72px] flex items-center justify-between gap-4">
+        {/* Left: Sachecrafts Logo */}
         <div className="flex items-center gap-3">
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -31,7 +42,7 @@ export default function Navbar() {
           </button>
 
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-[#ee2761] shrink-0">
+            <span className="relative w-10 h-10 rounded-xl overflow-hidden border border-[#ee2761]/30 shadow-sm shrink-0">
               <Image
                 src="/images/sachecrafts-logo.jpg"
                 alt="Sachecrafts"
@@ -40,91 +51,75 @@ export default function Navbar() {
                 priority
               />
             </span>
-            <div className="leading-none">
-              <span className="block font-heading text-lg sm:text-xl font-bold tracking-tight text-[#ee2761] uppercase">
-                SACHECRAFTS
-              </span>
-              <span className="block text-[10px] tracking-widest text-[#464242] lowercase">
-                crochet &amp; lms
-              </span>
-            </div>
+            <span className="font-heading text-lg sm:text-xl font-bold tracking-tight text-[#1f161a]">
+              Sache<span className="text-[#ee2761]">crafts</span>
+            </span>
           </Link>
         </div>
 
-        {/* Center: Desktop Navigation (DiecutsMart 4 links + LMS) */}
-        <nav className="hidden md:flex items-center gap-7 text-[15px] font-medium text-[#464242]">
-          <Link
-            href="/products"
-            className="inline-flex items-center gap-1 hover:text-[#ee2761] transition-colors"
-          >
-            Our Picks <ChevronDown className="w-3.5 h-3.5" />
+        {/* Center: Pill Navigation Bar */}
+        <nav className="hidden md:flex items-center gap-1 bg-[#f7f8fc] p-1.5 rounded-full border border-gray-100 text-xs font-medium text-[#464242]">
+          <Link href="/" className="px-4 py-1.5 rounded-full hover:bg-white hover:text-[#ee2761] transition-colors">
+            Home
           </Link>
-          <Link href="/products?category=Amigurumi" className="hover:text-[#ee2761] transition-colors">
-            Popular Picks
+          <Link href="/products" className="px-4 py-1.5 rounded-full hover:bg-white hover:text-[#ee2761] transition-colors">
+            Shop
           </Link>
-          <Link href="/products?category=Bags%20%26%20Totes" className="hover:text-[#ee2761] transition-colors">
-            New &amp; Fresh
-          </Link>
-          <Link href="/products?category=DIY%20Kits" className="hover:text-[#ee2761] transition-colors">
-            Gift Picks
+          <Link href="/products?category=DIY%20Kits" className="px-4 py-1.5 rounded-full hover:bg-white hover:text-[#ee2761] transition-colors">
+            DIY Kits
           </Link>
           <Link
             href="/lms"
-            className="px-3.5 py-1 rounded-full bg-[#fff1f7] text-[#ee2761] font-semibold hover:bg-[#ee2761] hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#ee2761] text-white font-semibold shadow-sm hover:opacity-90 transition-opacity"
           >
+            <GraduationCap className="w-3.5 h-3.5" />
             LMS
+          </Link>
+          <Link href="/lms#workshop" className="px-4 py-1.5 rounded-full hover:bg-white hover:text-[#ee2761] transition-colors">
+            Workshop
           </Link>
         </nav>
 
-        {/* Right: 4 Utility Icon Buttons */}
-        <div className="flex items-center gap-4 text-[#121212]">
-          <Link href="/products" aria-label="Search" className="hover:text-[#ee2761] transition-colors">
-            <Search className="w-5 h-5" strokeWidth={1.8} />
-          </Link>
-          <Link href="/lms" aria-label="Account" className="hidden sm:inline-flex hover:text-[#ee2761] transition-colors">
-            <User className="w-5 h-5" strokeWidth={1.8} />
-          </Link>
+        {/* Right: Wishlist & Bag Pills */}
+        <div className="flex items-center gap-2.5">
           <Link
             href="/products?wishlist=true"
             aria-label="Wishlist"
-            className="relative hover:text-[#ee2761] transition-colors"
+            className="relative p-2.5 rounded-full bg-[#f7f8fc] hover:bg-[#fff1f7] text-[#1f161a] hover:text-[#ee2761] transition-colors"
           >
-            <Heart className="w-5 h-5" strokeWidth={1.8} />
+            <Heart className="w-4 h-4" />
             {wishCount > 0 && (
-              <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-[#ee2761] text-white text-[10px] font-bold flex items-center justify-center">
+              <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#ee2761] text-white text-[10px] font-bold flex items-center justify-center">
                 {wishCount}
               </span>
             )}
           </Link>
+
           <Link
             href="/cart"
             aria-label="Shopping Bag"
-            className="relative hover:text-[#ee2761] transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1f161a] text-white text-xs font-semibold hover:bg-[#ee2761] transition-colors"
           >
-            <ShoppingBag className="w-5 h-5" strokeWidth={1.8} />
-            {cartCount > 0 && (
-              <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-[#ee2761] text-white text-[10px] font-bold flex items-center justify-center">
-                {cartCount}
-              </span>
-            )}
+            <ShoppingBag className="w-4 h-4" />
+            <span className="hidden sm:inline">Bag</span>
+            <span className="px-1.5 py-0.5 rounded-full bg-white/20 text-[11px]">
+              {cartCount}
+            </span>
           </Link>
         </div>
       </div>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-gray-100 bg-white px-6 py-4 space-y-3 text-sm text-[#464242]">
+        <div className="md:hidden border-t border-gray-100 bg-white px-6 py-4 space-y-2.5 text-sm text-[#464242]">
+          <Link href="/" onClick={() => setMobileOpen(false)} className="block py-1">
+            Home
+          </Link>
           <Link href="/products" onClick={() => setMobileOpen(false)} className="block py-1">
-            Our Picks
-          </Link>
-          <Link href="/products?category=Amigurumi" onClick={() => setMobileOpen(false)} className="block py-1">
-            Popular Picks
-          </Link>
-          <Link href="/products?category=Bags%20%26%20Totes" onClick={() => setMobileOpen(false)} className="block py-1">
-            New &amp; Fresh
+            Shop Crochet
           </Link>
           <Link href="/products?category=DIY%20Kits" onClick={() => setMobileOpen(false)} className="block py-1">
-            Gift Picks
+            DIY Kits
           </Link>
           <Link
             href="/lms"
@@ -132,6 +127,9 @@ export default function Navbar() {
             className="block py-1 font-semibold text-[#ee2761]"
           >
             LMS (Crochet Academy)
+          </Link>
+          <Link href="/lms#workshop" onClick={() => setMobileOpen(false)} className="block py-1">
+            17th May Workshop
           </Link>
         </div>
       )}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Instagram, Youtube } from "lucide-react";
+import { Instagram, Youtube, MapPin, Mail, ArrowRight } from "lucide-react";
 import { useState } from "react";
 
 export default function Footer() {
@@ -10,109 +10,110 @@ export default function Footer() {
   const [sent, setSent] = useState(false);
 
   return (
-    <footer className="bg-[#fff1f7] pt-8">
-      {/* Organic Pink SVG Wave */}
-      <div className="w-full overflow-hidden leading-none">
-        <svg
-          viewBox="0 0 1440 90"
-          className="w-full h-12 sm:h-16 fill-[#ee2761]"
-          preserveAspectRatio="none"
-        >
-          <path d="M0,48 C240,95 480,5 720,48 C960,90 1200,10 1440,48 L1440,90 L0,90 Z" />
-        </svg>
-      </div>
-
-      <div className="bg-[#ee2761] text-white pt-6 pb-10">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-white/20">
-          {/* Col 1: Brand Info */}
-          <div className="space-y-3">
-            <div className="flex items-center gap-2.5">
-              <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-white">
-                <Image src="/images/sachecrafts-logo.jpg" alt="Sachecrafts" fill className="object-cover" />
-              </div>
-              <span className="font-heading text-xl font-bold">Sachecrafts</span>
+    <footer className="bg-[#1f161a] text-[#faf5f7] border-t-4 border-[#ee2761] mt-12">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 border-b border-white/10">
+        {/* Col 1: Brand */}
+        <div className="space-y-4">
+          <div className="flex items-center gap-3">
+            <div className="relative w-11 h-11 rounded-xl overflow-hidden border border-white/20">
+              <Image src="/images/sachecrafts-logo.jpg" alt="Sachecrafts" fill className="object-cover" />
             </div>
-            <p className="text-xs text-white/90 leading-relaxed">
-              Crafting cheerful, handmade crochet pieces, DIY yarn kits, and guided crochet learning one stitch at a time.
-            </p>
-            <div className="pt-1">
-              <p className="text-xs font-semibold mb-2">Connect With Us</p>
-              <div className="flex items-center gap-3">
-                <a href="#" aria-label="Instagram" className="hover:opacity-80">
-                  <Instagram className="w-4 h-4" />
-                </a>
-                <a href="#" aria-label="YouTube" className="hover:opacity-80">
-                  <Youtube className="w-4 h-4" />
-                </a>
-              </div>
+            <div>
+              <span className="font-heading text-xl font-bold block leading-none">
+                Sache<span className="text-[#ee2761]">crafts</span>
+              </span>
+              <span className="text-[11px] text-white/60">One stitch at a time</span>
             </div>
           </div>
-
-          {/* Col 2: Newsletter */}
-          <div className="space-y-3">
-            <h4 className="font-heading text-base font-semibold">Our Newsletter</h4>
-            {sent ? (
-              <p className="text-xs text-white/90">Thanks for subscribing!</p>
-            ) : (
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (email.trim()) setSent(true);
-                }}
-                className="space-y-2"
-              >
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email"
-                  className="w-full px-3.5 py-2 rounded-lg bg-white text-[#464242] text-xs focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="px-4 py-1.5 rounded-full bg-[#131313] text-white text-xs font-semibold hover:opacity-90"
-                >
-                  Send
-                </button>
-              </form>
-            )}
-          </div>
-
-          {/* Col 3: Support & Policies */}
-          <div className="space-y-2.5">
-            <h4 className="font-heading text-base font-semibold">Support &amp; Policies</h4>
-            <ul className="space-y-1.5 text-xs text-white/90">
-              <li><Link href="/products" className="hover:underline">Privacy Policy</Link></li>
-              <li><Link href="/products" className="hover:underline">Terms &amp; Conditions</Link></li>
-              <li><Link href="/products" className="hover:underline">Return &amp; Refund</Link></li>
-              <li><Link href="/products" className="hover:underline">Shipping &amp; Delivery</Link></li>
-            </ul>
-          </div>
-
-          {/* Col 4: Explore More */}
-          <div className="space-y-2.5">
-            <h4 className="font-heading text-base font-semibold">Explore More</h4>
-            <ul className="space-y-1.5 text-xs text-white/90">
-              <li><Link href="/products" className="hover:underline">All Collections</Link></li>
-              <li><Link href="/lms" className="hover:underline">Crochet LMS</Link></li>
-              <li><Link href="/lms#workshop" className="hover:underline">17th May Workshop</Link></li>
-              <li><Link href="/cart" className="hover:underline">Shopping Bag</Link></li>
-            </ul>
-          </div>
-
-          {/* Col 5: Little things big joy */}
-          <div className="space-y-2">
-            <h4 className="font-heading text-base font-semibold">Little things big joy</h4>
-            <p className="text-xs text-white/90">
-              Langstroth Co-Works, Kottakkal, Kerala
-            </p>
-            <p className="text-xs text-white/90">hello@sachecrafts.in</p>
+          <p className="text-xs text-white/75 leading-relaxed">
+            Handcrafted crochet bags, amigurumi plushies, DIY yarn kits, and guided crochet learning.
+          </p>
+          <div className="flex items-center gap-3 pt-1">
+            <a href="#" aria-label="Instagram" className="p-2 rounded-full bg-white/10 hover:bg-[#ee2761] transition-colors">
+              <Instagram className="w-4 h-4" />
+            </a>
+            <a href="#" aria-label="YouTube" className="p-2 rounded-full bg-white/10 hover:bg-[#ee2761] transition-colors">
+              <Youtube className="w-4 h-4" />
+            </a>
           </div>
         </div>
 
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-6 text-center text-xs text-white/85">
-          © {new Date().getFullYear()}, Sachecrafts | All rights reserved
+        {/* Col 2: Shop */}
+        <div className="space-y-3">
+          <h4 className="font-heading text-sm font-semibold uppercase tracking-wider text-white">
+            Shop
+          </h4>
+          <ul className="space-y-2 text-xs text-white/75">
+            <li><Link href="/products" className="hover:text-[#ee2761]">All Crochet Pieces</Link></li>
+            <li><Link href="/products?category=Bags%20%26%20Totes" className="hover:text-[#ee2761]">Bags &amp; Totes</Link></li>
+            <li><Link href="/products?category=Amigurumi" className="hover:text-[#ee2761]">Amigurumi Plushies</Link></li>
+            <li><Link href="/products?category=DIY%20Kits" className="hover:text-[#ee2761]">DIY Starter Kits</Link></li>
+          </ul>
+        </div>
+
+        {/* Col 3: Academy & Studio */}
+        <div className="space-y-3">
+          <h4 className="font-heading text-sm font-semibold uppercase tracking-wider text-white">
+            Academy &amp; Studio
+          </h4>
+          <ul className="space-y-2 text-xs text-white/75">
+            <li><Link href="/lms" className="hover:text-[#ee2761]">Crochet LMS Courses</Link></li>
+            <li><Link href="/lms#workshop" className="hover:text-[#ee2761]">17th May Kottakkal Workshop</Link></li>
+            <li className="flex items-center gap-1.5 pt-1">
+              <MapPin className="w-3.5 h-3.5 text-[#ee2761]" />
+              Langstroth Co-Works, Kottakkal
+            </li>
+            <li className="flex items-center gap-1.5">
+              <Mail className="w-3.5 h-3.5 text-[#ee2761]" />
+              hello@sachecrafts.in
+            </li>
+          </ul>
+        </div>
+
+        {/* Col 4: Newsletter */}
+        <div className="space-y-3">
+          <h4 className="font-heading text-sm font-semibold uppercase tracking-wider text-white">
+            Stay Updated
+          </h4>
+          <p className="text-xs text-white/75">
+            Get notified about new crochet drops and upcoming workshop dates.
+          </p>
+          {sent ? (
+            <p className="text-xs font-semibold text-[#ee2761]">Thanks for subscribing!</p>
+          ) : (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (email.trim()) setSent(true);
+              }}
+              className="flex items-center bg-white/10 rounded-full p-1 border border-white/15"
+            >
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email"
+                className="flex-1 bg-transparent px-3 text-xs text-white placeholder:text-white/50 focus:outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="Subscribe"
+                className="p-2 rounded-full bg-[#ee2761] text-white hover:opacity-90"
+              >
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+        <span>© {new Date().getFullYear()} Sachecrafts. All rights reserved.</span>
+        <div className="flex gap-5">
+          <Link href="/products" className="hover:text-white">Privacy Policy</Link>
+          <Link href="/products" className="hover:text-white">Terms</Link>
+          <Link href="/products" className="hover:text-white">Shipping</Link>
         </div>
       </div>
     </footer>
