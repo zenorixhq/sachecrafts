@@ -80,7 +80,6 @@ export default function HomePage() {
   }, []);
 
   const newArrivals = PRODUCTS.slice(0, 5);
-  const popularPicks = PRODUCTS.slice(5, 10);
 
   return (
     <div className="bg-white text-[#464242]">
@@ -293,85 +292,6 @@ export default function HomePage() {
               className="object-cover"
             />
           </div>
-        </div>
-      </section>
-
-      {/* 8. Featured Products — "Popular Picks" */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 space-y-6">
-        <div className="flex items-center justify-between">
-          <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-[#121212]">
-            Popular Picks
-          </h2>
-          <Link
-            href="/products"
-            className="px-5 py-1.5 rounded-full border border-[#ee2761] text-[#ee2761] text-xs font-semibold hover:bg-[#ee2761] hover:text-white transition-colors"
-          >
-            View All
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
-          {popularPicks.map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
-        </div>
-      </section>
-
-      {/* 9. Budget / Price-Tier Row — "Way To Cute" */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 space-y-6">
-        <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-[#121212]">
-          Way To Cute
-        </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-          {PRICE_TIERS.map((tier) => (
-            <Link
-              key={tier.label}
-              href={tier.href}
-              className="group relative aspect-[3/4] rounded-2xl overflow-hidden bg-[#fff1f7]"
-            >
-              <Image
-                src={tier.image}
-                alt={tier.label}
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-              <span className="absolute bottom-4 left-4 font-heading text-lg font-bold text-white">
-                {tier.label}
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* 10. Brand Story — "Step into Our Space" */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-          <div className="rounded-2xl bg-[#fff1f7] p-8 flex flex-col justify-center space-y-3">
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#121212]">
-              Step into Our Space
-            </h2>
-            <p className="text-sm text-[#464242] leading-relaxed">
-              Where every find feels a little special! From dreamy crochet totes and amigurumi plushies to DIY yarn kits and guided LMS courses, Sachecrafts brings handmade warmth to your everyday.
-            </p>
-          </div>
-          {PRODUCTS.slice(0, 2).map((p) => (
-            <Link
-              key={p.id}
-              href={`/products/${p.slug}`}
-              className="relative min-h-[260px] rounded-2xl overflow-hidden group"
-            >
-              <Image
-                src={p.image}
-                alt={p.name}
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-              <span className="absolute bottom-4 left-4 text-white font-heading text-base font-semibold">
-                {p.name}
-              </span>
-            </Link>
-          ))}
         </div>
       </section>
 
