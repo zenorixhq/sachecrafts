@@ -2,7 +2,7 @@ export interface Product {
   id: string;
   slug: string;
   name: string;
-  category: "Crochet Flowers" | "Amigurumi" | "Handmade Gifts" | "DIY Kits";
+  category: "Crochet Flowers" | "Amigurumi" | "Handmade Gifts";
   price: number;
   originalPrice?: number;
   image: string;
@@ -19,8 +19,9 @@ export interface Product {
 }
 
 export const PRODUCTS: Product[] = [
+  // ================= CROCHET FLOWERS (5) =================
   {
-    id: "sc-1",
+    id: "cf-1",
     slug: "tulip-crochet-bouquet",
     name: "Everlasting Crochet Tulip Bouquet (5 Stems)",
     category: "Crochet Flowers",
@@ -35,13 +36,13 @@ export const PRODUCTS: Product[] = [
     dimensions: "32cm stem height",
     care: "Dust gently with soft brush",
     description:
-      "Five hand-crocheted tulips with sage-olive leaves wrapped in kraft paper and satin ribbon—flowers that never wilt.",
+      "Five hand-crocheted tulips with olive-green leaves wrapped in kraft paper and satin ribbon—flowers that never wilt.",
     colors: ["Pink & Cream", "Lavender & White", "Sunset Yellow"],
     swatches: ["#ee2761", "#8a9a6b", "#ffd166"],
   },
   {
-    id: "sc-2",
-    slug: "burgundy-orchid-stem",
+    id: "cf-2",
+    slug: "burgundy-orchid-pot",
     name: "Velvet Burgundy Crochet Orchid Pot",
     category: "Crochet Flowers",
     price: 740,
@@ -60,7 +61,7 @@ export const PRODUCTS: Product[] = [
     swatches: ["#720026", "#f4acb7", "#8a9a6b"],
   },
   {
-    id: "sc-3",
+    id: "cf-3",
     slug: "sunflower-crochet-stem-duo",
     name: "Sunny Crochet Sunflower & Daisy Duo",
     category: "Crochet Flowers",
@@ -79,7 +80,48 @@ export const PRODUCTS: Product[] = [
     swatches: ["#ffb703", "#8a9a6b"],
   },
   {
-    id: "sc-4",
+    id: "cf-4",
+    slug: "pastel-rose-single-stem",
+    name: "Blush Pink Wrapped Crochet Rose Stem",
+    category: "Crochet Flowers",
+    price: 390,
+    originalPrice: 490,
+    image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=80",
+    badge: "Under 499",
+    rating: 4.9,
+    reviews: 33,
+    inStock: true,
+    yarnType: "4-Ply Soft Cotton",
+    dimensions: "30cm stem height",
+    care: "Dust gently",
+    description:
+      "Single heirloom crochet rose with layered petals and bendable olive stem, wrapped in artisanal paper.",
+    colors: ["Blush Pink", "Crimson", "Cream"],
+    swatches: ["#ffafcc", "#ee2761", "#faf3dd"],
+  },
+  {
+    id: "cf-5",
+    slug: "lavender-lily-desk-pot",
+    name: "Lavender & Lily-of-the-Valley Desk Pot",
+    category: "Crochet Flowers",
+    price: 950,
+    originalPrice: 1200,
+    image: "/images/crochet-flowers.jpg",
+    rating: 5.0,
+    reviews: 27,
+    inStock: true,
+    yarnType: "Combed Milk Cotton",
+    dimensions: "20cm × 12cm",
+    care: "Keep dry",
+    description:
+      "Delicate bell-shaped crochet lilies and lavender sprigs arranged in a minimalist ceramic-look yarn pot.",
+    colors: ["Lavender & Olive", "Ivory & Sage"],
+    swatches: ["#cdb4db", "#8a9a6b"],
+  },
+
+  // ================= AMIGURUMI (5) =================
+  {
+    id: "am-1",
     slug: "barnabas-amigurumi-bear",
     name: "Barnabas Striped-Sweater Amigurumi Bear",
     category: "Amigurumi",
@@ -95,17 +137,17 @@ export const PRODUCTS: Product[] = [
     care: "Spot clean with mild soap",
     description:
       "Heirloom-quality amigurumi bear stitched with tight, child-safe tension and a cozy striped knit sweater.",
-    colors: ["Cloud Grey", "Olive Moss", "Blush Rose"],
-    swatches: ["#adb5bd", "#8a9a6b", "#f4acb7"],
+    colors: ["Honey Brown", "Olive Moss", "Blush Rose"],
+    swatches: ["#a47148", "#8a9a6b", "#f4acb7"],
   },
   {
-    id: "sc-5",
+    id: "am-2",
     slug: "pastel-bunny-amigurumi-keychain",
     name: "Kawaii Pastel Bunny Amigurumi Keychain",
     category: "Amigurumi",
     price: 349,
     originalPrice: 449,
-    image: "/images/hero-craft-desk.jpg",
+    image: "https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=900&q=80",
     badge: "Cute Pick",
     rating: 4.9,
     reviews: 47,
@@ -119,7 +161,68 @@ export const PRODUCTS: Product[] = [
     swatches: ["#ffafcc", "#8a9a6b", "#fefae0"],
   },
   {
-    id: "sc-6",
+    id: "am-3",
+    slug: "fox-and-bear-duo-plushies",
+    name: "Woodland Fox & Bear Amigurumi Plushie",
+    category: "Amigurumi",
+    price: 1150,
+    originalPrice: 1390,
+    image: "/images/amigurumi-collection.jpg",
+    badge: "Handmade",
+    rating: 4.9,
+    reviews: 21,
+    inStock: true,
+    yarnType: "100% Soft Cotton",
+    dimensions: "20cm height",
+    care: "Spot clean",
+    description:
+      "Playful woodland amigurumi friend wearing a button-detailed olive and mustard sweater.",
+    colors: ["Rust Fox", "Forest Bear"],
+    swatches: ["#e76f51", "#8a9a6b"],
+  },
+  {
+    id: "am-4",
+    slug: "sleepy-cat-amigurumi",
+    name: "Mochi Striped Cat Amigurumi Companion",
+    category: "Amigurumi",
+    price: 790,
+    originalPrice: 950,
+    image: "https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=900&q=80",
+    rating: 4.8,
+    reviews: 29,
+    inStock: true,
+    yarnType: "Velvet & Cotton Blend",
+    dimensions: "18cm height",
+    care: "Gentle hand wash",
+    description:
+      "Cuddly striped kitty plushie with embroidered whiskers and rosy cheeks.",
+    colors: ["Tangerine & Pink", "Cream & Grey"],
+    swatches: ["#f4a261", "#ee2761"],
+  },
+  {
+    id: "am-5",
+    slug: "mini-frog-desk-buddy",
+    name: "Chubby Olive Frog Amigurumi Desk Buddy",
+    category: "Amigurumi",
+    price: 450,
+    originalPrice: 550,
+    image: "/images/hero-craft-desk.jpg",
+    badge: "Under 499",
+    rating: 5.0,
+    reviews: 41,
+    inStock: true,
+    yarnType: "4-Ply Milk Cotton",
+    dimensions: "10cm height",
+    care: "Spot clean",
+    description:
+      "Tiny smiling olive-green frog with pink blush cheeks—made to sit right beside your keyboard.",
+    colors: ["Light Olive", "Mint Sage"],
+    swatches: ["#8a9a6b", "#95d5b2"],
+  },
+
+  // ================= HANDMADE GIFTS (5) =================
+  {
+    id: "hg-1",
     slug: "cable-knit-crochet-tote",
     name: "Meadow Cable-Stitch Crochet Gift Tote",
     category: "Handmade Gifts",
@@ -139,7 +242,7 @@ export const PRODUCTS: Product[] = [
     swatches: ["#e6dccf", "#ee2761", "#8a9a6b"],
   },
   {
-    id: "sc-7",
+    id: "hg-2",
     slug: "granny-square-coasters-set",
     name: "Botanical Granny Square Coaster Gift Set (4 Pcs)",
     category: "Handmade Gifts",
@@ -158,7 +261,7 @@ export const PRODUCTS: Product[] = [
     swatches: ["#8a9a6b", "#ee2761"],
   },
   {
-    id: "sc-8",
+    id: "hg-3",
     slug: "sunflower-crochet-pouch",
     name: "Sunburst Granny Coin & AirPods Gift Pouch",
     category: "Handmade Gifts",
@@ -177,10 +280,10 @@ export const PRODUCTS: Product[] = [
     swatches: ["#ffb703", "#8a9a6b"],
   },
   {
-    id: "sc-9",
+    id: "hg-4",
     slug: "beginners-crochet-starter-kit",
-    name: "Sachecrafts Beginner's Crochet Starter Kit",
-    category: "DIY Kits",
+    name: "Sachecrafts Beginner's Crochet Gift Box",
+    category: "Handmade Gifts",
     price: 1450,
     originalPrice: 1750,
     image: "/images/hero-crochet.jpg",
@@ -192,9 +295,29 @@ export const PRODUCTS: Product[] = [
     dimensions: "Includes 3.5mm & 4.5mm hooks",
     care: "Store hooks in included linen roll",
     description:
-      "Everything you need to start crocheting from scratch: 5 curated yarn skeins, ergonomic hooks, stitch markers, and stitch guide.",
+      "Everything needed to start crocheting: 5 curated yarn skeins, ergonomic hooks, stitch markers, and printed stitch guide.",
     colors: ["Pink & Olive", "Pastel Meadow"],
     swatches: ["#ee2761", "#8a9a6b", "#ffb703"],
+  },
+  {
+    id: "hg-5",
+    slug: "daisy-crochet-bucket-hat",
+    name: "Handmade Daisy Granny Gift Bucket Hat",
+    category: "Handmade Gifts",
+    price: 999,
+    originalPrice: 1299,
+    image: "/images/hero-craft-desk.jpg",
+    badge: "Trending",
+    rating: 4.8,
+    reviews: 35,
+    inStock: true,
+    yarnType: "Breathable Combed Cotton",
+    dimensions: "Free Size (56–58cm)",
+    care: "Hand wash cold, dry flat",
+    description:
+      "Breezy summer bucket hat crafted from cheerful daisy granny squares, gift-wrapped in tissue.",
+    colors: ["Olive & Cream", "Pink & Ivory"],
+    swatches: ["#8a9a6b", "#ee2761"],
   },
 ];
 
@@ -203,5 +326,4 @@ export const CATEGORIES = [
   "Crochet Flowers",
   "Amigurumi",
   "Handmade Gifts",
-  "DIY Kits",
 ] as const;
