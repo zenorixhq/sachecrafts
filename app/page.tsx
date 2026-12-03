@@ -21,7 +21,7 @@ const HERO_SLIDES = [
     subcopy: "Handcrafted crochet bags, plushies & DIY yarn kits made with love.",
     cta: "SHOP NOW",
     href: "/products",
-    image: "https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=1600&q=80",
+    image: "/images/hero-crochet.jpg",
   },
   {
     eyebrow: "COZY VIBES",
@@ -29,7 +29,7 @@ const HERO_SLIDES = [
     subcopy: "Slow-made amigurumi companions & pastel crochet accessories.",
     cta: "SHOP NOW",
     href: "/products?category=Amigurumi",
-    image: "https://images.unsplash.com/photo-1604671801908-6f0c6a092c05?auto=format&fit=crop&w=1600&q=80",
+    image: "/images/hero-craft-desk.jpg",
   },
   {
     eyebrow: "CROCHET ACADEMY",
@@ -42,11 +42,11 @@ const HERO_SLIDES = [
 ];
 
 const OUR_COLLECTION = [
-  { title: "Bags & Totes", href: "/products?category=Bags%20%26%20Totes", image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=500&q=80" },
+  { title: "Bags & Totes", href: "/products?category=Bags%20%26%20Totes", image: "/images/hero-crochet.jpg" },
   { title: "Amigurumi Plushies", href: "/products?category=Amigurumi", image: "https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=500&q=80" },
   { title: "Home Decor", href: "/products?category=Home%20Decor", image: "https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=500&q=80" },
   { title: "Wearables", href: "/products?category=Wearables", image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=500&q=80" },
-  { title: "DIY Starter Kits", href: "/products?category=DIY%20Kits", image: "https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=500&q=80" },
+  { title: "DIY Starter Kits", href: "/products?category=DIY%20Kits", image: "/images/hero-craft-desk.jpg" },
   { title: "Crochet LMS", href: "/lms", image: "/images/crochet-workshop-poster.jpg" },
 ];
 
