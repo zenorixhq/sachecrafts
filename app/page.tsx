@@ -31,14 +31,6 @@ const HERO_SLIDES = [
     href: "/products?category=Amigurumi",
     image: "/images/hero-craft-desk.jpg",
   },
-  {
-    eyebrow: "CROCHET ACADEMY",
-    title: "Learn Crochet From Scratch",
-    subcopy: "Join our interactive LMS & 17th May 2026 Kottakkal Workshop.",
-    cta: "EXPLORE LMS",
-    href: "/lms",
-    image: "/images/crochet-workshop-poster.jpg",
-  },
 ];
 
 const PRIMARY_CATEGORIES = [
@@ -46,13 +38,13 @@ const PRIMARY_CATEGORIES = [
     title: "Crochet Flowers",
     subtitle: "Everlasting blooms & stems",
     href: "/products?category=Crochet%20Flowers",
-    image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=700&q=80",
+    image: "/images/crochet-flowers.jpg",
   },
   {
     title: "Amigurumi",
     subtitle: "Handmade plush companions",
     href: "/products?category=Amigurumi",
-    image: "https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=700&q=80",
+    image: "/images/amigurumi-collection.jpg",
   },
   {
     title: "Handmade Gifts",
@@ -108,7 +100,7 @@ export default function HomePage() {
           {HERO_SLIDES.map((slide, i) => (
             <div
               key={i}
-              className="relative w-full shrink-0 h-[420px] sm:h-[500px] flex items-center"
+              className="relative w-full shrink-0 h-[340px] sm:h-[460px] lg:h-[500px] flex items-center"
             >
               <Image
                 src={slide.image}
@@ -117,19 +109,19 @@ export default function HomePage() {
                 className="object-cover"
                 priority={i === 0}
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#1f161a]/70 via-[#1f161a]/30 to-transparent" />
-              <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-12 space-y-4">
-                <span className="inline-block px-3.5 py-1 rounded-full bg-[#eef2e6] text-[#4f5d38] text-[11px] font-semibold tracking-wider uppercase">
+              <div className="absolute inset-0 bg-gradient-to-r from-[#1f161a]/75 via-[#1f161a]/35 to-transparent" />
+              <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-12 space-y-2.5 sm:space-y-4">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#eef2e6] text-[#4f5d38] text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase">
                   {slide.eyebrow}
                 </span>
-                <h1 className="font-heading text-3xl sm:text-5xl font-bold text-white max-w-xl leading-tight drop-shadow">
+                <h1 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-bold text-white max-w-xl leading-tight drop-shadow">
                   {slide.title}
                 </h1>
-                <p className="text-sm sm:text-base text-white/95 max-w-md">{slide.subcopy}</p>
-                <div className="pt-2">
+                <p className="text-xs sm:text-base text-white/95 max-w-md">{slide.subcopy}</p>
+                <div className="pt-1 sm:pt-2">
                   <Link
                     href={slide.href}
-                    className="inline-block px-7 py-3 rounded-full bg-[#ee2761] text-white text-xs sm:text-sm font-semibold tracking-wide hover:opacity-90 transition-opacity shadow-md"
+                    className="inline-block px-6 py-2.5 sm:px-7 sm:py-3 rounded-full bg-[#ee2761] text-white text-xs sm:text-sm font-semibold tracking-wide hover:opacity-90 transition-opacity shadow-md"
                   >
                     {slide.cta}
                   </Link>
@@ -173,9 +165,13 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div className="flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-4 pt-2 pb-1 sm:grid sm:grid-cols-3 sm:gap-6">
           {PRIMARY_CATEGORIES.map((cat) => (
-            <Link key={cat.title} href={cat.href} className="group space-y-3">
+            <Link
+              key={cat.title}
+              href={cat.href}
+              className="group shrink-0 w-[64vw] snap-start sm:w-auto space-y-2.5 sm:space-y-3"
+            >
               <div className="relative aspect-[4/3]">
                 <div className="relative w-full h-full rounded-2xl overflow-hidden bg-[#fff1f7] border border-gray-100">
                   <Image
@@ -185,17 +181,17 @@ export default function HomePage() {
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <span className="absolute -top-2 -right-2 w-12 h-12 rounded-full bg-white flex items-center justify-center">
-                  <span className="w-9 h-9 rounded-full bg-white border border-gray-200 shadow-[1.5px_2.5px_0_#ee2761] text-[#121212] flex items-center justify-center group-hover:bg-[#ee2761] group-hover:text-white transition-colors">
-                    <ArrowUpRight className="w-4 h-4" />
+                <span className="absolute -top-2 -right-2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center">
+                  <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-gray-200 shadow-[1.5px_2.5px_0_#ee2761] text-[#121212] flex items-center justify-center group-hover:bg-[#ee2761] group-hover:text-white transition-colors">
+                    <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </span>
                 </span>
               </div>
               <div>
-                <p className="font-heading text-base font-semibold text-[#ee2761] group-hover:underline">
+                <p className="font-heading text-sm sm:text-base font-semibold text-[#ee2761] group-hover:underline">
                   {cat.title}
                 </p>
-                <p className="text-xs text-[#6f7f54]">{cat.subtitle}</p>
+                <p className="text-[11px] sm:text-xs text-[#6f7f54]">{cat.subtitle}</p>
               </div>
             </Link>
           ))}
