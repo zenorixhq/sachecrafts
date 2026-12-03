@@ -8,7 +8,7 @@ import { PRODUCTS } from "@/data/products";
 import ProductCard from "@/components/ProductCard";
 
 const ANNOUNCEMENTS = [
-  "Welcome to Sachecrafts",
+  "Crochet Flowers • Amigurumi • Handmade Gifts",
   "Free Shipping Above ₹1,499",
   "17th May 2026 Kottakkal Crochet Workshop",
   "Learn Crochet in Our LMS",
@@ -16,18 +16,18 @@ const ANNOUNCEMENTS = [
 
 const HERO_SLIDES = [
   {
-    eyebrow: "SACHECRAFTS STUDIO",
-    title: "Beautiful Beginnings Start Here.",
-    subcopy: "Handcrafted crochet bags, plushies & DIY yarn kits made with love.",
+    eyebrow: "SACHECRAFTS CROCHET STUDIO",
+    title: "Handcrafted Crochet, Made to Bloom.",
+    subcopy: "Everlasting crochet flowers, cozy amigurumi, and thoughtful handmade gifts.",
     cta: "SHOP NOW",
     href: "/products",
     image: "/images/hero-crochet.jpg",
   },
   {
-    eyebrow: "COZY VIBES",
+    eyebrow: "ARTISAN CRAFT DESK",
     title: "Made to Make You Smile",
-    subcopy: "Slow-made amigurumi companions & pastel crochet accessories.",
-    cta: "SHOP NOW",
+    subcopy: "Slow-made amigurumi companions & pastel crochet keepsakes.",
+    cta: "EXPLORE AMIGURUMI",
     href: "/products?category=Amigurumi",
     image: "/images/hero-craft-desk.jpg",
   },
@@ -41,36 +41,37 @@ const HERO_SLIDES = [
   },
 ];
 
-const OUR_COLLECTION = [
-  { title: "Bags & Totes", href: "/products?category=Bags%20%26%20Totes", image: "/images/hero-crochet.jpg" },
-  { title: "Amigurumi Plushies", href: "/products?category=Amigurumi", image: "https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=500&q=80" },
-  { title: "Home Decor", href: "/products?category=Home%20Decor", image: "https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=500&q=80" },
-  { title: "Wearables", href: "/products?category=Wearables", image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=500&q=80" },
-  { title: "DIY Starter Kits", href: "/products?category=DIY%20Kits", image: "/images/hero-craft-desk.jpg" },
-  { title: "Crochet LMS", href: "/lms", image: "/images/crochet-workshop-poster.jpg" },
+const PRIMARY_CATEGORIES = [
+  {
+    title: "Crochet Flowers",
+    subtitle: "Everlasting blooms & stems",
+    href: "/products?category=Crochet%20Flowers",
+    image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=700&q=80",
+  },
+  {
+    title: "Amigurumi",
+    subtitle: "Handmade plush companions",
+    href: "/products?category=Amigurumi",
+    image: "https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=700&q=80",
+  },
+  {
+    title: "Handmade Gifts",
+    subtitle: "Totes, coasters & keepsakes",
+    href: "/products?category=Handmade%20Gifts",
+    image: "/images/hero-crochet.jpg",
+  },
 ];
 
-const PREMIUM_TABS = [
-  "Kawaii Crochet",
-  "Bags & Totes",
+const CATEGORY_TABS = [
+  "All",
+  "Crochet Flowers",
   "Amigurumi",
-  "Desk & Decor",
-  "DIY Kits",
-  "Wearables",
-  "LMS Courses",
-];
-
-const PRICE_TIERS = [
-  { label: "Under 499", href: "/products", image: "https://images.unsplash.com/photo-1604671801908-6f0c6a092c05?auto=format&fit=crop&w=500&q=80" },
-  { label: "Under 799", href: "/products", image: "https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=500&q=80" },
-  { label: "Under 999", href: "/products", image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=500&q=80" },
-  { label: "Under 1499", href: "/products", image: "https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=500&q=80" },
-  { label: "Under 1999", href: "/products", image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=500&q=80" },
-];
+  "Handmade Gifts",
+] as const;
 
 export default function HomePage() {
   const [slideIdx, setSlideIdx] = useState(0);
-  const [activeTab, setActiveTab] = useState(PREMIUM_TABS[0]);
+  const [activeTab, setActiveTab] = useState<(typeof CATEGORY_TABS)[number]>("All");
 
   useEffect(() => {
     const t = setInterval(() => {
@@ -79,7 +80,10 @@ export default function HomePage() {
     return () => clearInterval(t);
   }, []);
 
-  const newArrivals = PRODUCTS.slice(0, 5);
+  const displayedProducts =
+    activeTab === "All"
+      ? PRODUCTS.slice(0, 5)
+      : PRODUCTS.filter((p) => p.category === activeTab).slice(0, 5);
 
   return (
     <div className="bg-white text-[#464242]">
@@ -89,13 +93,13 @@ export default function HomePage() {
           {[...ANNOUNCEMENTS, ...ANNOUNCEMENTS, ...ANNOUNCEMENTS].map((msg, i) => (
             <span key={i} className="inline-flex items-center mx-6">
               {msg}
-              <span className="ml-6">🧸</span>
+              <span className="ml-6 opacity-80">•</span>
             </span>
           ))}
         </div>
       </div>
 
-      {/* 2. Hero Slideshow (Full-Bleed Synchronized Slider) */}
+      {/* 2. Hero Slideshow (Synchronized Full-Bleed Slider) */}
       <section className="relative w-full overflow-hidden">
         <div
           className="flex transition-transform duration-700 ease-in-out"
@@ -104,7 +108,7 @@ export default function HomePage() {
           {HERO_SLIDES.map((slide, i) => (
             <div
               key={i}
-              className="relative w-full shrink-0 h-[430px] sm:h-[520px] flex items-center"
+              className="relative w-full shrink-0 h-[420px] sm:h-[500px] flex items-center"
             >
               <Image
                 src={slide.image}
@@ -113,12 +117,12 @@ export default function HomePage() {
                 className="object-cover"
                 priority={i === 0}
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#131313]/65 via-[#131313]/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#1f161a]/70 via-[#1f161a]/30 to-transparent" />
               <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 sm:px-12 space-y-4">
-                <span className="inline-block px-3 py-1 rounded-full bg-white/90 text-[#ee2761] text-xs font-semibold tracking-wider uppercase">
+                <span className="inline-block px-3.5 py-1 rounded-full bg-[#eef2e6] text-[#4f5d38] text-[11px] font-semibold tracking-wider uppercase">
                   {slide.eyebrow}
                 </span>
-                <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold text-white max-w-xl leading-tight drop-shadow">
+                <h1 className="font-heading text-3xl sm:text-5xl font-bold text-white max-w-xl leading-tight drop-shadow">
                   {slide.title}
                 </h1>
                 <p className="text-sm sm:text-base text-white/95 max-w-md">{slide.subcopy}</p>
@@ -135,7 +139,7 @@ export default function HomePage() {
           ))}
         </div>
 
-        {/* Centered White Pagination Dots */}
+        {/* Centered Pagination Dots */}
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20">
           {HERO_SLIDES.map((_, i) => (
             <button
@@ -150,20 +154,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Category Carousel — "Our Collection" */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-12 space-y-6">
-        <h2 className="font-heading text-2xl sm:text-3xl font-normal text-[#464242]">
-          Our Collection
-        </h2>
-        <div className="flex gap-5 overflow-x-auto no-scrollbar pb-2 pt-2">
-          {OUR_COLLECTION.map((cat) => (
-            <Link
-              key={cat.title}
-              href={cat.href}
-              className="group shrink-0 w-44 sm:w-52 space-y-2.5"
-            >
-              <div className="relative aspect-square">
-                <div className="relative w-full h-full rounded-2xl overflow-hidden bg-[#fff1f7]">
+      {/* 3. Primary Categories — "Our Collection" (3 Minimalistic Cards) */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-14 space-y-6">
+        <div className="flex items-end justify-between">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#6f7f54]">
+              Primary Categories
+            </span>
+            <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-[#121212]">
+              Our Collection
+            </h2>
+          </div>
+          <Link
+            href="/products"
+            className="text-xs font-semibold text-[#ee2761] hover:underline"
+          >
+            View all →
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          {PRIMARY_CATEGORIES.map((cat) => (
+            <Link key={cat.title} href={cat.href} className="group space-y-3">
+              <div className="relative aspect-[4/3]">
+                <div className="relative w-full h-full rounded-2xl overflow-hidden bg-[#fff1f7] border border-gray-100">
                   <Image
                     src={cat.image}
                     alt={cat.title}
@@ -171,110 +185,64 @@ export default function HomePage() {
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                {/* White notched cutout + circular arrow with pink bottom-right arc */}
                 <span className="absolute -top-2 -right-2 w-12 h-12 rounded-full bg-white flex items-center justify-center">
                   <span className="w-9 h-9 rounded-full bg-white border border-gray-200 shadow-[1.5px_2.5px_0_#ee2761] text-[#121212] flex items-center justify-center group-hover:bg-[#ee2761] group-hover:text-white transition-colors">
                     <ArrowUpRight className="w-4 h-4" />
                   </span>
                 </span>
               </div>
-              <p className="font-heading text-sm font-medium text-[#ee2761] group-hover:underline">
-                {cat.title}
-              </p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* 4. Tabbed Sub-Category Showcase — "Explore Premium Picks" */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 space-y-6">
-        <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-[#121212]">
-          Explore Premium Picks
-        </h2>
-        <div className="flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
-          {PREMIUM_TABS.map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors ${
-                activeTab === tab
-                  ? "bg-[#ee2761] text-white"
-                  : "border border-gray-300 text-[#464242] hover:border-[#ee2761]"
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-          {OUR_COLLECTION.map((item) => (
-            <Link key={item.title} href={item.href} className="group text-center space-y-2">
-              <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#fff1f7]">
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform"
-                />
+              <div>
+                <p className="font-heading text-base font-semibold text-[#ee2761] group-hover:underline">
+                  {cat.title}
+                </p>
+                <p className="text-xs text-[#6f7f54]">{cat.subtitle}</p>
               </div>
-              <p className="text-xs sm:text-sm font-medium text-[#121212]">{item.title}</p>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* 5. Promo Banner 1 (Full-bleed) */}
-      <section className="relative w-full h-[300px] sm:h-[360px] my-6 overflow-hidden flex items-center justify-center text-center bg-[#fff1f7]">
-        <Image
-          src="https://images.unsplash.com/photo-1584992236310-6edddc08acff?auto=format&fit=crop&w=1600&q=80"
-          alt="Little things Big happiness Made for you"
-          fill
-          className="object-cover opacity-35"
-        />
-        <div className="relative z-10 px-4 space-y-4">
-          <h2 className="font-heading text-3xl sm:text-5xl font-bold text-[#ee2761]">
-            Little things. Big happiness. Made for you.
-          </h2>
-          <Link
-            href="/products"
-            className="inline-block px-7 py-2.5 rounded-full bg-white text-[#ee2761] border border-[#ee2761] text-sm font-semibold hover:bg-[#ee2761] hover:text-white transition-colors"
-          >
-            SHOP NOW
-          </Link>
-        </div>
-      </section>
-
-      {/* 6. Featured Products — "New Arrivals" */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-10 space-y-6">
-        <div className="flex items-center justify-between">
+      {/* 4. Minimalistic Product Showcase with Primary Category Tabs */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-6 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <h2 className="font-heading text-2xl sm:text-3xl font-semibold text-[#121212]">
             New Arrivals
           </h2>
-          <Link
-            href="/products"
-            className="px-5 py-1.5 rounded-full border border-[#ee2761] text-[#ee2761] text-xs font-semibold hover:bg-[#ee2761] hover:text-white transition-colors"
-          >
-            View all
-          </Link>
+          <div className="flex gap-2 overflow-x-auto no-scrollbar">
+            {CATEGORY_TABS.map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                  activeTab === tab
+                    ? "bg-[#ee2761] text-white"
+                    : "bg-[#eef2e6] text-[#4f5d38] hover:bg-[#fff1f7] hover:text-[#ee2761]"
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
         </div>
+
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
-          {newArrivals.map((p) => (
+          {displayedProducts.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
         </div>
       </section>
 
-      {/* 7. Promo Banner 2 (Contained Rounded Banner — LMS & Workshop) */}
-      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-6">
-        <div className="relative rounded-3xl overflow-hidden bg-[#f7f8fc] border border-gray-200 grid grid-cols-1 md:grid-cols-2 items-center">
+      {/* 5. Minimalistic LMS & Workshop Banner (Pink + Light Olive Touch) */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-12">
+        <div className="rounded-3xl overflow-hidden bg-[#eef2e6] border border-[#8a9a6b]/25 grid grid-cols-1 md:grid-cols-2 items-center">
           <div className="p-8 sm:p-12 space-y-4">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#ee2761]">
+            <span className="inline-block px-3 py-1 rounded-full bg-white text-[#ee2761] text-xs font-semibold uppercase tracking-wider">
               17th May 2026 • Kottakkal Workshop &amp; LMS
             </span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#121212]">
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#1f161a]">
               A stitch of happiness.
             </h2>
-            <p className="text-sm text-[#464242]">
+            <p className="text-sm text-[#464242] leading-relaxed">
               Learn crochet from scratch with our interactive LMS courses, material kit, and 1-month recorded class access.
             </p>
             <Link
@@ -295,24 +263,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 11. Stats Counter Bar (#fffcf4) */}
-      <section className="bg-[#fffcf4] border-y border-gray-100 py-12 mt-6">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      {/* 6. Minimalistic Stats Bar */}
+      <section className="bg-[#fff1f7]/60 border-y border-gray-100 py-10">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           <div>
-            <p className="font-heading text-3xl sm:text-4xl font-bold text-[#ee2761]">20,000+</p>
-            <p className="text-xs sm:text-sm text-[#464242] mt-1">Happy Customers</p>
+            <p className="font-heading text-2xl sm:text-3xl font-bold text-[#ee2761]">100%</p>
+            <p className="text-xs text-[#4f5d38] mt-1">Handmade Crochet</p>
           </div>
           <div>
-            <p className="font-heading text-3xl sm:text-4xl font-bold text-[#ee2761]">50,000+</p>
-            <p className="text-xs sm:text-sm text-[#464242] mt-1">Our Orders</p>
+            <p className="font-heading text-2xl sm:text-3xl font-bold text-[#ee2761]">3</p>
+            <p className="text-xs text-[#4f5d38] mt-1">Signature Collections</p>
           </div>
           <div>
-            <p className="font-heading text-3xl sm:text-4xl font-bold text-[#ee2761]">300+</p>
-            <p className="text-xs sm:text-sm text-[#464242] mt-1">Crochet Designs</p>
+            <p className="font-heading text-2xl sm:text-3xl font-bold text-[#ee2761]">LMS</p>
+            <p className="text-xs text-[#4f5d38] mt-1">Guided Video Academy</p>
           </div>
           <div>
-            <p className="font-heading text-3xl sm:text-4xl font-bold text-[#ee2761]">2</p>
-            <p className="text-xs sm:text-sm text-[#464242] mt-1">Studio &amp; LMS</p>
+            <p className="font-heading text-2xl sm:text-3xl font-bold text-[#ee2761]">Kottakkal</p>
+            <p className="text-xs text-[#4f5d38] mt-1">Studio &amp; Workshops</p>
           </div>
         </div>
       </section>

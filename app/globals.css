@@ -10,15 +10,15 @@
   }
 
   :root {
-    /* DiecutsMart Exact Color Palette */
-    --primary: 342 85% 54%;          /* #ee2761 Vibrant Magenta-Pink */
+    /* Sachecrafts Pink & Light Olive Minimalistic Palette */
+    --primary: 342 85% 54%;          /* #ee2761 Vibrant Pink */
     --primary-hover: 342 85% 46%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 335 100% 97%;       /* #fff1f7 Soft Blush Pink */
     --secondary-foreground: 0 2% 27%; /* #464242 Warm Charcoal */
 
-    --accent: 342 85% 54%;           /* #ee2761 */
+    --accent: 84 23% 52%;            /* #8a9a6b Light Olive Green */
     --accent-foreground: 0 0% 100%;
 
     --background: 0 0% 100%;         /* #ffffff */
