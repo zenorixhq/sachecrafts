@@ -24,11 +24,11 @@ const HERO_SLIDES = [
     image: "/images/hero-crochet.jpg",
   },
   {
-    eyebrow: "ARTISAN CRAFT DESK",
-    title: "Made to Make You Smile",
-    subcopy: "Slow-made amigurumi companions & pastel crochet keepsakes.",
-    cta: "EXPLORE AMIGURUMI",
-    href: "/products?category=Amigurumi",
+    eyebrow: "CUSTOM CROCHET STUDIO",
+    title: "Customize Your Order",
+    subcopy: "Pick your yarn colors, flower stems, or amigurumi details—handcrafted just for you.",
+    cta: "CUSTOMIZE ORDER",
+    href: "/products?category=Handmade%20Gifts",
     image: "/images/hero-craft-desk.jpg",
   },
 ];
@@ -100,7 +100,7 @@ export default function HomePage() {
           {HERO_SLIDES.map((slide, i) => (
             <div
               key={i}
-              className="relative w-full shrink-0 h-[340px] sm:h-[460px] lg:h-[500px] flex items-center"
+              className="relative w-full shrink-0 min-h-[calc(100svh-104px)] sm:min-h-0 sm:h-[460px] lg:h-[520px] flex items-center"
             >
               <Image
                 src={slide.image}
