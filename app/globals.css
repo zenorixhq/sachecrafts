@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -10,31 +10,30 @@
   }
 
   :root {
-    /* Sachecrafts Pink & Light Olive Minimalistic Palette */
-    --primary: 342 85% 54%;          /* #ee2761 Vibrant Pink */
-    --primary-hover: 342 85% 46%;
+    --primary: 342 70% 50%;          /* #d9265c Rose Pink Accent */
+    --primary-hover: 342 72% 43%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 335 100% 97%;       /* #fff1f7 Soft Blush Pink */
-    --secondary-foreground: 0 2% 27%; /* #464242 Warm Charcoal */
+    --secondary: 36 27% 95%;         /* #f5f1eb Warm Studio Linen */
+    --secondary-foreground: 334 10% 14%;
 
-    --accent: 84 23% 52%;            /* #8a9a6b Light Olive Green */
+    --accent: 84 20% 45%;            /* #6e7d55 Muted Sage Olive */
     --accent-foreground: 0 0% 100%;
 
-    --background: 0 0% 100%;         /* #ffffff */
-    --foreground: 0 2% 27%;          /* #464242 */
+    --background: 36 33% 98%;        /* #fcfaf7 Warm Cream Canvas */
+    --foreground: 334 10% 14%;       /* #261f22 Primary Ink */
 
     --card: 0 0% 100%;
-    --card-foreground: 0 2% 27%;
+    --card-foreground: 334 10% 14%;
 
-    --muted: 228 45% 98%;            /* #f7f8fc */
-    --muted-foreground: 0 0% 45%;
+    --muted: 36 20% 93%;
+    --muted-foreground: 340 5% 42%;  /* #685e62 Secondary Text */
 
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 342 85% 54%;
+    --border: 334 10% 90%;
+    --input: 334 10% 88%;
+    --ring: 342 70% 50%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
 
     --radius: 0.75rem;
@@ -46,8 +45,8 @@
     @apply border-border;
   }
   body {
-    background-color: #ffffff;
-    color: #464242;
+    background-color: #fcfaf7;
+    color: #261f22;
     font-family: 'Poppins', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
@@ -68,14 +67,13 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 26s linear infinite;
+  animation: marqueeScroll 32s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
-/* Hide scrollbars for horizontal carousels */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
