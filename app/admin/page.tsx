@@ -11,6 +11,11 @@ import {
   Plus,
   CheckCircle2,
   ArrowLeft,
+  Lock,
+  LogOut,
+  Eye,
+  EyeOff,
+  MessageSquare,
 } from "lucide-react";
 import { PRODUCTS, type Product } from "@/data/products";
 import { COURSES } from "@/data/courses";
@@ -54,6 +59,12 @@ const INITIAL_ORDERS: DemoOrder[] = [
 ];
 
 export default function AdminPage() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [loginEmail, setLoginEmail] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [loginError, setLoginError] = useState("");
+
   const [activeTab, setActiveTab] = useState<Tab>("overview");
   const [products, setProducts] = useState<Product[]>(PRODUCTS);
   const [orders, setOrders] = useState<DemoOrder[]>(INITIAL_ORDERS);
@@ -96,6 +107,85 @@ export default function AdminPage() {
       prev.map((p) => (p.id === id ? { ...p, inStock: !p.inStock } : p))
     );
   };
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (
+      loginEmail.trim().toLowerCase() === "admin@sachecrafts.in" &&
+      loginPassword === "sachecrafts2026"
+    ) {
+      setIsAuthenticated(true);
+      setLoginError("");
+    } else {
+      setLoginError("Invalid credentials. Use admin@sachecrafts.in / sachecrafts2026");
+    }
+  };
+
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-[75vh] flex items-center justify-center px-4 py-12">
+        <form
+          onSubmit={handleLogin}
+          className="w-full max-w-md p-8 rounded-2xl bg-white border border-[#261f22]/10 space-y-5"
+        >
+          <div className="space-y-1 text-center">
+            <div className="w-11 h-11 rounded-xl bg-[#eef2e6] text-[#4f5d38] flex items-center justify-center mx-auto mb-3">
+              <Lock className="w-5 h-5" strokeWidth={1.5} />
+            </div>
+            <h1 className="font-heading text-2xl font-medium text-[#3b1623]">
+              Sachecrafts Admin
+            </h1>
+            <p className="text-xs text-[#685e62]">
+              Sign in to manage products, hampers, and LMS
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <input
+              type="email"
+              required
+              value={loginEmail}
+              onChange={(e) => setLoginEmail(e.target.value)}
+              placeholder="admin@sachecrafts.in"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[#261f22]/15 text-xs focus:outline-none focus:border-[#d9265c]"
+            />
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                required
+                value={loginPassword}
+                onChange={(e) => setLoginPassword(e.target.value)}
+                placeholder="Password"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[#261f22]/15 text-xs focus:outline-none focus:border-[#d9265c] pr-10"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#685e62]"
+                aria-label="Toggle password"
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
+          </div>
+
+          {loginError && <p className="text-xs text-[#d9265c]">{loginError}</p>}
+
+          <button
+            type="submit"
+            className="w-full py-2.5 rounded-xl bg-[#3b1623] text-white text-xs font-medium hover:bg-[#d9265c] transition-colors"
+          >
+            Sign in
+          </button>
+
+          <p className="text-[11px] text-center text-[#685e62]">
+            Demo: <span className="font-medium">admin@sachecrafts.in</span> /{" "}
+            <span className="font-medium">sachecrafts2026</span>
+          </p>
+        </form>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -318,6 +408,17 @@ export default function AdminPage() {
                   <option value="Shipped">Shipped</option>
                   <option value="Delivered">Delivered</option>
                 </select>
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(
+                    `Hi ${order.customer}, your Sachecrafts order ${order.id} (${order.items}) is currently ${order.status}. Total: ₹${order.total}.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#eef2e6] text-[#4f5d38] text-xs font-medium hover:bg-[#d9265c] hover:text-white transition-colors"
+                >
+                  <MessageSquare className="w-3.5 h-3.5" />
+                  WhatsApp
+                </a>
               </div>
             </div>
           ))}
