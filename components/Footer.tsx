@@ -15,7 +15,7 @@ export default function Footer() {
         {/* Col 1: Brand */}
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-white/15">
+            <div className="relative w-11 h-11 rounded-full overflow-hidden border border-white/20">
               <Image src="/images/sachecrafts-logo.jpg" alt="Sachecrafts" fill className="object-cover" />
             </div>
             <div>
