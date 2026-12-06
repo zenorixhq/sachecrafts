@@ -123,66 +123,100 @@ export default function AdminPage() {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-[75vh] flex items-center justify-center px-4 py-12">
-        <form
-          onSubmit={handleLogin}
-          className="w-full max-w-md p-8 rounded-2xl bg-white border border-[#261f22]/10 space-y-5"
-        >
-          <div className="space-y-1 text-center">
-            <div className="w-11 h-11 rounded-xl bg-[#eef2e6] text-[#4f5d38] flex items-center justify-center mx-auto mb-3">
-              <Lock className="w-5 h-5" strokeWidth={1.5} />
+      <div className="min-h-[calc(100svh-160px)] flex items-center justify-center px-4 py-12 bg-[#fcfaf7]">
+        <div className="w-full max-w-sm rounded-2xl bg-white border border-[#3b1623]/10 overflow-hidden">
+          <div className="p-6 sm:p-8 space-y-6">
+            <div className="flex items-center gap-3">
+              <div className="relative w-10 h-10 rounded-full overflow-hidden border border-[#6d2e46]/25 shrink-0">
+                <Image
+                  src="/images/sachecrafts-logo.jpg"
+                  alt="Sachecrafts"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <div>
+                <h1 className="font-heading text-lg font-medium text-[#3b1623] leading-tight">
+                  Sachecrafts studio
+                </h1>
+                <p className="text-xs text-[#685e62]">
+                  Admin sign in
+                </p>
+              </div>
             </div>
-            <h1 className="font-heading text-2xl font-medium text-[#3b1623]">
-              Sachecrafts Admin
-            </h1>
-            <p className="text-xs text-[#685e62]">
-              Sign in to manage products, hampers, and LMS
-            </p>
-          </div>
 
-          <div className="space-y-3">
-            <input
-              type="email"
-              required
-              value={loginEmail}
-              onChange={(e) => setLoginEmail(e.target.value)}
-              placeholder="admin@sachecrafts.in"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[#261f22]/15 text-xs focus:outline-none focus:border-[#d9265c]"
-            />
-            <div className="relative">
-              <input
-                type={showPassword ? "text" : "password"}
-                required
-                value={loginPassword}
-                onChange={(e) => setLoginPassword(e.target.value)}
-                placeholder="Password"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#261f22]/15 text-xs focus:outline-none focus:border-[#d9265c] pr-10"
-              />
+            <form onSubmit={handleLogin} className="space-y-4">
+              <div className="space-y-1.5">
+                <label htmlFor="admin-email" className="block text-xs font-medium text-[#3b1623]">
+                  Email
+                </label>
+                <input
+                  id="admin-email"
+                  type="email"
+                  required
+                  value={loginEmail}
+                  onChange={(e) => setLoginEmail(e.target.value)}
+                  placeholder="admin@sachecrafts.in"
+                  className="w-full h-10 px-3 rounded-lg border border-[#3b1623]/15 bg-[#fcfaf7] text-sm text-[#3b1623] placeholder:text-[#91878b] focus:outline-none focus:border-[#6d2e46] focus:ring-2 focus:ring-[#6d2e46]/15 transition-colors"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="admin-password" className="block text-xs font-medium text-[#3b1623]">
+                  Password
+                </label>
+                <div className="relative">
+                  <input
+                    id="admin-password"
+                    type={showPassword ? "text" : "password"}
+                    required
+                    value={loginPassword}
+                    onChange={(e) => setLoginPassword(e.target.value)}
+                    placeholder="Enter password"
+                    className="w-full h-10 px-3 pr-10 rounded-lg border border-[#3b1623]/15 bg-[#fcfaf7] text-sm text-[#3b1623] placeholder:text-[#91878b] focus:outline-none focus:border-[#6d2e46] focus:ring-2 focus:ring-[#6d2e46]/15 transition-colors"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#685e62] hover:text-[#3b1623] transition-colors"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                  >
+                    {showPassword ? (
+                      <EyeOff className="w-4 h-4" strokeWidth={1.5} />
+                    ) : (
+                      <Eye className="w-4 h-4" strokeWidth={1.5} />
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {loginError && (
+                <p className="text-xs text-[#d9265c]" role="alert">
+                  {loginError}
+                </p>
+              )}
+
               <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#685e62]"
-                aria-label="Toggle password"
+                type="submit"
+                className="w-full h-10 rounded-lg bg-[#3b1623] text-[#fcfaf7] text-sm font-medium hover:bg-[#6d2e46] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6d2e46]"
               >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                Sign in
               </button>
-            </div>
+            </form>
           </div>
 
-          {loginError && <p className="text-xs text-[#d9265c]">{loginError}</p>}
-
+          <div className="px-6 py-3 bg-[#f5f1eb] border-t border-[#3b1623]/8 flex items-center justify-between text-xs text-[#685e62]">
+            <span>Demo access</span>
+            <span className="font-mono text-[#3b1623]">admin@sachecrafts.in · sachecrafts2026</span>
+          </div>
           <button
-            type="submit"
-            className="w-full py-2.5 rounded-xl bg-[#3b1623] text-white text-xs font-medium hover:bg-[#d9265c] transition-colors"
+            onClick={() => setIsAuthenticated(false)}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#3b1623]/15 text-xs font-medium text-[#685e62] hover:text-[#3b1623] transition-colors"
           >
-            Sign in
+            <LogOut className="w-3.5 h-3.5" strokeWidth={1.5} />
+            Sign out
           </button>
-
-          <p className="text-[11px] text-center text-[#685e62]">
-            Demo: <span className="font-medium">admin@sachecrafts.in</span> /{" "}
-            <span className="font-medium">sachecrafts2026</span>
-          </p>
-        </form>
+        </div>
       </div>
     );
   }
@@ -229,6 +263,13 @@ export default function AdminPage() {
               {t.label}
             </button>
           ))}
+          <button
+            onClick={() => setIsAuthenticated(false)}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#3b1623]/15 text-xs font-medium text-[#685e62] hover:text-[#3b1623] transition-colors"
+          >
+            <LogOut className="w-3.5 h-3.5" strokeWidth={1.5} />
+            Sign out
+          </button>
         </div>
       </div>
 
