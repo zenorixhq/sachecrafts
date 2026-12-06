@@ -51,7 +51,7 @@ export default function Navbar() {
               />
             </span>
             <span className="font-heading text-lg font-medium tracking-tight text-[#3b1623]">
-              Sachecrafts
+              Sache<span className="text-[#d9265c]">crafts</span>
             </span>
           </Link>
         </div>
@@ -78,6 +78,12 @@ export default function Navbar() {
             className="hover:text-[#6d2e46] transition-colors"
           >
             Handmade Gifts
+          </Link>
+          <Link
+            href="/hamper"
+            className="hover:text-[#d9265c] transition-colors font-medium text-[#3b1623]"
+          >
+            Custom Hamper
           </Link>
           <Link
             href="/lms"
@@ -140,6 +146,13 @@ export default function Navbar() {
               className="block py-1.5 hover:text-[#6d2e46]"
             >
               Handmade Gifts
+            </Link>
+            <Link
+              href="/hamper"
+              onClick={() => setMobileOpen(false)}
+              className="block py-1.5 hover:text-[#d9265c]"
+            >
+              Custom Hamper
             </Link>
             <Link
               href="/lms"

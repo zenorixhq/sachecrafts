@@ -3,6 +3,7 @@
 import { useState, useMemo, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
 import { Search, ArrowUpDown, RotateCcw } from "lucide-react";
 import { PRODUCTS, CATEGORIES } from "@/data/products";
 import { useSacheStore } from "@/store/useStore";
@@ -84,8 +85,27 @@ function ProductsCatalog() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-16 space-y-5">
-      {/* 1. Alnaya-Style Top Visual Category Cards Bar */}
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 space-y-6">
+      {/* Boutique Editorial Header + Custom Hamper Banner */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#3b1623]/10 pb-6">
+        <div className="space-y-1.5">
+          <p className="text-xs font-medium text-[#6f7f54]">Sachecrafts atelier</p>
+          <h1 className="font-heading text-3xl sm:text-4xl font-medium text-[#3b1623]">
+            Shop all crochet
+          </h1>
+          <p className="text-sm text-[#685e62] max-w-xl">
+            Handcrafted crochet flowers, amigurumi companions, and thoughtful handmade gifts made in small batches.
+          </p>
+        </div>
+        <Link
+          href="/hamper"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#d9265c] text-white text-xs font-medium hover:bg-[#b81d4b] transition-colors w-fit"
+        >
+          Build a custom hamper →
+        </Link>
+      </div>
+
+      {/* 1. Visual Category Cards Bar */}
       <div className="bg-[#eef2e6]/70 p-2.5 sm:p-3.5 rounded-2xl sm:rounded-3xl border border-[#8a9a6b]/25">
         <div className="flex items-start gap-3 sm:gap-5 overflow-x-auto no-scrollbar py-1 px-2 sm:px-4">
           {CATEGORY_CARDS.map((card) => {
