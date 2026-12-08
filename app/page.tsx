@@ -12,16 +12,12 @@ const HERO_SLIDES = [
     label: "Sachecrafts crochet studio",
     title: "Handcrafted crochet, made to bloom",
     subcopy: "Everlasting crochet flowers, cozy amigurumi, and thoughtful handmade gifts.",
-    cta: "Shop collection",
-    href: "/products",
-    image: "/images/hero-crochet.jpg",
+    image: "/images/hero-crochet-1.jpg",
   },
   {
     label: "Custom crochet studio",
     title: "Customize your order",
     subcopy: "Pick your yarn colors, flower stems, or amigurumi details—handcrafted just for you.",
-    cta: "Customize order",
-    href: "/products?category=Handmade%20Gifts",
     image: "/images/hero-craft-desk.jpg",
   },
 ];
@@ -101,12 +97,18 @@ export default function HomePage() {
                 <p className="text-sm sm:text-base text-white/90 max-w-md leading-relaxed">
                   {slide.subcopy}
                 </p>
-                <div className="pt-2">
+                <div className="pt-2 flex flex-wrap items-center gap-3">
                   <Link
-                    href={slide.href}
+                    href="/products"
                     className="inline-block px-6 py-2.5 rounded-xl bg-[#d9265c] text-white text-sm font-medium hover:bg-[#b81d4b] transition-colors"
                   >
-                    {slide.cta}
+                    Shop now
+                  </Link>
+                  <Link
+                    href="/hamper"
+                    className="inline-block px-6 py-2.5 rounded-xl bg-white/95 text-[#3b1623] text-sm font-medium hover:bg-white transition-colors"
+                  >
+                    Build custom hamper
                   </Link>
                 </div>
               </div>
