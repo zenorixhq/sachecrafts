@@ -12,13 +12,15 @@ const HERO_SLIDES = [
     label: "Sachecrafts crochet studio",
     title: "Handcrafted crochet, made to bloom",
     subcopy: "Everlasting crochet flowers, cozy amigurumi, and thoughtful handmade gifts.",
-    image: "/images/hero-crochet-1.jpg",
+    image: "/images/hero-crochet.jpg",
+    mobileImage: "/images/hero-crochet-1.jpg",
   },
   {
     label: "Custom crochet studio",
     title: "Customize your order",
     subcopy: "Pick your yarn colors, flower stems, or amigurumi details—handcrafted just for you.",
     image: "/images/hero-craft-desk.jpg",
+    mobileImage: "/images/hero-craft-desk.jpg",
   },
 ];
 
@@ -80,10 +82,17 @@ export default function HomePage() {
               className="relative w-full shrink-0 min-h-[calc(100svh-96px)] sm:min-h-0 sm:h-[460px] lg:h-[520px] flex items-center"
             >
               <Image
+                src={slide.mobileImage}
+                alt={slide.title}
+                fill
+                className="object-cover sm:hidden"
+                priority={i === 0}
+              />
+              <Image
                 src={slide.image}
                 alt={slide.title}
                 fill
-                className="object-cover"
+                className="object-cover hidden sm:block"
                 priority={i === 0}
               />
               <div className="absolute inset-0 bg-gradient-to-r from-[#261f22]/75 via-[#261f22]/35 to-transparent" />
