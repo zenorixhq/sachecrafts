@@ -79,7 +79,7 @@ export default function HomePage() {
           {HERO_SLIDES.map((slide, i) => (
             <div
               key={i}
-              className="relative w-full shrink-0 min-h-[calc(100svh-96px)] sm:min-h-0 sm:h-[460px] lg:h-[520px] flex items-center"
+              className="relative w-full shrink-0 min-h-[75svh] sm:min-h-0 sm:h-[460px] lg:h-[520px] flex items-center"
             >
               <Image
                 src={slide.mobileImage}
