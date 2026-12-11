@@ -79,7 +79,7 @@ export default function HomePage() {
           {HERO_SLIDES.map((slide, i) => (
             <div
               key={i}
-              className="relative w-full shrink-0 min-h-[75svh] sm:min-h-0 sm:h-[460px] lg:h-[520px] flex items-center"
+              className="relative w-full shrink-0 h-[75dvh] sm:h-[480px] lg:h-[540px] flex items-center pt-16"
             >
               <Image
                 src={slide.mobileImage}
@@ -106,7 +106,7 @@ export default function HomePage() {
                 <p className="text-sm sm:text-base text-white/90 max-w-md leading-relaxed">
                   {slide.subcopy}
                 </p>
-                <div className="pt-2 flex flex-wrap items-center gap-3">
+                <div className="pt-2 flex flex-col items-start gap-2.5">
                   <Link
                     href="/products"
                     className="inline-block px-6 py-2.5 rounded-xl bg-[#d9265c] text-white text-sm font-medium hover:bg-[#b81d4b] transition-colors"
@@ -117,7 +117,7 @@ export default function HomePage() {
                     href="/hamper"
                     className="inline-block px-6 py-2.5 rounded-xl bg-white/95 text-[#3b1623] text-sm font-medium hover:bg-white transition-colors"
                   >
-                    Build custom hamper
+                    Build custom order
                   </Link>
                 </div>
               </div>

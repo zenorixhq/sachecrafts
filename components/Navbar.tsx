@@ -9,39 +9,88 @@ import { useSacheStore } from "@/store/useStore";
 export default function Navbar() {
   const [mounted, setMounted] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const cart = useSacheStore((s) => s.cart);
   const wishlist = useSacheStore((s) => s.wishlist);
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setMounted(true);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const cartCount = mounted ? cart.reduce((sum, item) => sum + item.quantity, 0) : 0;
   const wishCount = mounted ? wishlist.length : 0;
 
   return (
-    <header className="sticky top-0 z-50 bg-[#fcfaf7]/95 backdrop-blur-md border-b border-[#3b1623]/10">
-      {/* Quiet Top Workshop Strip */}
-      <div className="bg-[#eef2e6] text-[#4f5d38] text-xs py-1.5 px-4 text-center">
-        <span>
-          17th May 2026 Kottakkal Crochet Workshop —{" "}
-          <Link href="/lms#workshop" className="text-[#6d2e46] underline underline-offset-2 font-medium">
-            Reserve a seat
-          </Link>
-        </span>
-      </div>
-
-      <div className="relative max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
-        {/* Left: Sachecrafts Rounded Logo & Wordmark */}
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-[#fcfaf7]/75 backdrop-blur-xl border-b border-[#3b1623]/10 shadow-sm text-[#3b1623]"
+          : "bg-transparent text-white"
+      }`}
+    >
+      <div className="relative max-w-[1440px] mx-auto px-4 sm:px-8 h-16 grid grid-cols-3 items-center">
+        {/* Left: Mobile Menu Button + Desktop Nav */}
         <div className="flex items-center gap-3">
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-1.5 -ml-1.5 text-[#3b1623] transition-colors hover:text-[#6d2e46]"
+            className={`lg:hidden p-1.5 -ml-1.5 transition-colors ${
+              scrolled ? "text-[#3b1623] hover:text-[#6d2e46]" : "text-white hover:text-white/80"
+            }`}
             aria-label="Toggle menu"
           >
-            {mobileOpen ? <X className="w-5 h-5" strokeWidth={1.5} /> : <Menu className="w-5 h-5" strokeWidth={1.5} />}
+            {mobileOpen ? (
+              <X className="w-5 h-5" strokeWidth={1.5} />
+            ) : (
+              <Menu className="w-5 h-5" strokeWidth={1.5} />
+            )}
           </button>
 
+          <nav
+            className={`hidden lg:flex items-center gap-5 text-xs font-medium ${
+              scrolled ? "text-[#3b1623]/80" : "text-white/90"
+            }`}
+          >
+            <Link href="/" className="hover:opacity-75 transition-opacity">
+              Home
+            </Link>
+            <Link
+              href="/products?category=Crochet%20Flowers"
+              className="hover:opacity-75 transition-opacity whitespace-nowrap"
+            >
+              Crochet Flowers
+            </Link>
+            <Link
+              href="/products?category=Amigurumi"
+              className="hover:opacity-75 transition-opacity"
+            >
+              Amigurumi
+            </Link>
+            <Link
+              href="/hamper"
+              className="hover:opacity-75 transition-opacity whitespace-nowrap"
+            >
+              Custom Order
+            </Link>
+            <Link
+              href="/lms"
+              className={`inline-flex items-center gap-1 font-medium ${
+                scrolled ? "text-[#d9265c]" : "text-[#eef2e6]"
+              }`}
+            >
+              <GraduationCap className="w-3.5 h-3.5" strokeWidth={1.5} />
+              LMS
+            </Link>
+          </nav>
+        </div>
+
+        {/* Center / Left-to-Center Animated Logo + Fading Wordmark */}
+        <div className="flex justify-center">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="relative w-10 h-10 rounded-full overflow-hidden border border-[#6d2e46]/30 shrink-0">
+            <span className="relative w-10 h-10 rounded-full overflow-hidden border border-white/40 shadow-sm shrink-0 transition-transform duration-300">
               <Image
                 src="/images/sachecrafts-logo.jpg"
                 alt="Sachecrafts"
@@ -50,60 +99,32 @@ export default function Navbar() {
                 priority
               />
             </span>
-            <span className="font-heading text-lg font-medium tracking-tight text-[#3b1623]">
-              Sache<span className="text-[#d9265c]">crafts</span>
+            <span
+              className={`font-heading text-lg font-medium tracking-tight whitespace-nowrap transition-all duration-300 ${
+                scrolled
+                  ? "opacity-0 max-w-0 overflow-hidden"
+                  : "opacity-100 max-w-[140px]"
+              }`}
+            >
+              Sache<span className="text-[#ff8fb1]">crafts</span>
             </span>
           </Link>
         </div>
 
-        {/* Center: Logo-Colored Navigation */}
-        <nav className="hidden lg:flex items-center gap-6 text-sm text-[#3b1623]/80">
-          <Link href="/" className="hover:text-[#6d2e46] transition-colors">
-            Home
-          </Link>
-          <Link
-            href="/products?category=Crochet%20Flowers"
-            className="hover:text-[#6d2e46] transition-colors"
-          >
-            Crochet Flowers
-          </Link>
-          <Link
-            href="/products?category=Amigurumi"
-            className="hover:text-[#6d2e46] transition-colors"
-          >
-            Amigurumi
-          </Link>
-          <Link
-            href="/products?category=Handmade%20Gifts"
-            className="hover:text-[#6d2e46] transition-colors"
-          >
-            Handmade Gifts
-          </Link>
-          <Link
-            href="/hamper"
-            className="hover:text-[#d9265c] transition-colors font-medium text-[#3b1623]"
-          >
-            Custom Hamper
-          </Link>
-          <Link
-            href="/lms"
-            className="inline-flex items-center gap-1.5 text-[#6d2e46] font-medium hover:opacity-80 transition-opacity"
-          >
-            <GraduationCap className="w-4 h-4 text-[#6d2e46]" strokeWidth={1.5} />
-            LMS
-          </Link>
-        </nav>
-
         {/* Right: Wishlist & Bag */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-end gap-2">
           <Link
             href="/products?wishlist=true"
             aria-label="Wishlist"
-            className="relative p-2 rounded-lg text-[#6d2e46] hover:text-[#3b1623] hover:bg-[#f5f1eb] transition-colors"
+            className={`relative p-2 rounded-lg transition-colors ${
+              scrolled
+                ? "text-[#6d2e46] hover:bg-[#f5f1eb]"
+                : "text-white hover:bg-white/15"
+            }`}
           >
             <Heart className="w-[18px] h-[18px]" strokeWidth={1.5} />
             {wishCount > 0 && (
-              <span className="absolute top-0.5 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#6d2e46] text-white text-[10px] font-medium tabular-nums flex items-center justify-center">
+              <span className="absolute top-0.5 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#d9265c] text-white text-[10px] font-medium tabular-nums flex items-center justify-center">
                 {wishCount}
               </span>
             )}
@@ -112,17 +133,21 @@ export default function Navbar() {
           <Link
             href="/cart"
             aria-label="Shopping bag"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#3b1623] text-[#fcfaf7] text-xs font-medium hover:bg-[#6d2e46] transition-colors"
+            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors ${
+              scrolled
+                ? "bg-[#3b1623] text-[#fcfaf7] hover:bg-[#6d2e46]"
+                : "bg-white/20 backdrop-blur-md text-white border border-white/30 hover:bg-white/30"
+            }`}
           >
             <ShoppingBag className="w-4 h-4" strokeWidth={1.5} />
             <span className="hidden sm:inline">Bag</span>
-            <span className="tabular-nums text-[11px] opacity-80">{cartCount}</span>
+            <span className="tabular-nums text-[11px] opacity-90">{cartCount}</span>
           </Link>
         </div>
 
-        {/* Mobile Overlay Drawer (opens over the page, does not push content) */}
+        {/* Mobile Overlay Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden absolute left-0 right-0 top-full z-50 border-b border-[#3b1623]/15 bg-[#fcfaf7] px-6 py-4 space-y-2.5 text-sm text-[#3b1623] shadow-lg">
+          <div className="lg:hidden absolute left-0 right-0 top-full z-50 border-b border-[#3b1623]/15 bg-[#fcfaf7]/95 backdrop-blur-xl px-6 py-4 space-y-2.5 text-sm text-[#3b1623] shadow-lg">
             <Link href="/" onClick={() => setMobileOpen(false)} className="block py-1.5 hover:text-[#6d2e46]">
               Home
             </Link>
@@ -152,7 +177,7 @@ export default function Navbar() {
               onClick={() => setMobileOpen(false)}
               className="block py-1.5 hover:text-[#d9265c]"
             >
-              Custom Hamper
+              Build Custom Order
             </Link>
             <Link
               href="/lms"
