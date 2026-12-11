@@ -19,6 +19,16 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-[#fcfaf7]/95 backdrop-blur-md border-b border-[#3b1623]/10 text-[#3b1623]">
+      {/* Top Workshop Banner */}
+      <div className="bg-[#eef2e6] text-[#4f5d38] text-xs py-1.5 px-4 text-center">
+        <span>
+          17th May 2026 Kottakkal Crochet Workshop —{" "}
+          <Link href="/lms#workshop" className="text-[#6d2e46] underline underline-offset-2 font-medium">
+            Reserve a seat
+          </Link>
+        </span>
+      </div>
+
       <div className="relative max-w-[1440px] mx-auto px-4 sm:px-8 h-16 grid grid-cols-3 items-center">
         {/* Left: Mobile Menu Button + Desktop Nav */}
         <div className="flex items-center gap-3">
